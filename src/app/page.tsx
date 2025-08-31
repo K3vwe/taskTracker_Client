@@ -11,8 +11,7 @@ export default function HomePage() {
         <h1 className="text-3xl font-bold">Welcome</h1>
         <p>Choose an option to continue:</p>
         <div className="flex gap-4 justify-center">
-          <button onClick={() => router.push('/login')} className="btn">Log In</button>
-          <button onClick={() => router.push('/signup')} className="btn-outline">Sign Up</button>
+          <button onClick={() => router.push('/authentication')} className="btn">Log In/Sign up</button>
         </div>
       </div>
     </div>

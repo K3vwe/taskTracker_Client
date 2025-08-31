@@ -12,8 +12,7 @@ type Props = {
 export default function AuthForm({ type }: Props) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [firstName, setFirstName] = useState('')
-  const [lastName, setLastName] = useState('')
+  const [username, setUsername] = useState('')
   const [loading, setLoading] = useState(false)
   const router = useRouter()
 
@@ -22,7 +21,7 @@ export default function AuthForm({ type }: Props) {
     setLoading(true)
 
     const payload = type === 'signup'
-      ? { email, password, firstName, lastName }
+      ? { email, password, username }
       : { email, password }
 
     const res = await apiPost(`/api/auth/${type}`, payload)
@@ -42,17 +41,9 @@ export default function AuthForm({ type }: Props) {
         <>
           <input
             type="text"
-            placeholder="First Name"
-            value={firstName}
-            onChange={e => setFirstName(e.target.value)}
-            className="w-full p-2 border rounded"
-            required
-          />
-          <input
-            type="text"
-            placeholder="Last Name"
-            value={lastName}
-            onChange={e => setLastName(e.target.value)}
+            placeholder="Username"
+            value={username}
+            onChange={e => setUsername(e.target.value)}
             className="w-full p-2 border rounded"
             required
           />
